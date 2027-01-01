@@ -46,7 +46,7 @@ jobs:
         include:
           - { system: Windows, os: windows-2025, datei: Pokersolver-Windows.exe, prog: Pokersolver-Windows.exe }
           - { system: Windows ARM, os: windows-11-arm, datei: Pokersolver-Windows.exe, prog: Pokersolver-Windows.exe }
-          - { system: macOS mit Apple-Chip, os: macos-26, datei: Pokersolver-macOS.zip, prog: Pokersolver.app }
+          - { system: macOS mit Apple-Chip, os: macos-latest, datei: Pokersolver-macOS.zip, prog: Pokersolver.app }
           - { system: macOS mit Intel, os: macos-15-intel, datei: Pokersolver-macOS.zip, prog: Pokersolver.app }
           - { system: Linux, os: ubuntu-24.04, datei: Pokersolver-Linux-x64.tar.gz, prog: pokersolver }
           - { system: Linux ARM, os: ubuntu-24.04-arm, datei: Pokersolver-Linux-arm64.tar.gz, prog: pokersolver }
@@ -78,7 +78,7 @@ jobs:
       matrix:
         include:
           - { system: Linux, os: ubuntu-24.04 }
-          - { system: macOS, os: macos-26 }
+          - { system: macOS, os: macos-latest }
           - { system: Windows, os: windows-2025 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
