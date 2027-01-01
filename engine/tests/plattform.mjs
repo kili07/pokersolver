@@ -54,6 +54,8 @@ try {
   const saved = (await get('spot/files')).map(f => f.name); check('Lösung gespeichert', saved.length === 1 && saved[0].normalize() === 'Prüfung Ä', saved.join());
 
   const e = await post('equity', { ranges: ['AKs', 'QQ'], board: '', dead: '' }); check('Equity AKs gegen QQ', near(e.sides[0].equity, 0.4605, 0.001), (e.sides[0].equity * 100).toFixed(2) + ' %');
+  const ask = { config: { players: 2, depth: 10, pushFold: true } }; let pf = await post('preflop/open', ask); for (let k = 0; !pf.ready && k < 600; k++) { await wait(200); pf = await post('preflop/open', ask); }
+  const push = (await get(`preflop/node?id=${pf.id}&path=`)).players[0].f.at(-1); check('Preflop: Push oder Fold mit 10 bb', near(push, 0.583, 0.005), (push * 100).toFixed(1) + ' % All-in');
   await quit(run, 'Beenden');
 
   run = await start(); const back = await get('overview');

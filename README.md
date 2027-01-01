@@ -23,9 +23,9 @@ Ohne eigene Hände ausprobieren: [20.000 Probehände](https://github.com/kili07/
 
 ### Hinweis für den Mac
 
-Die App ist nicht bei Apple registriert, das kostet im Jahr 99 Dollar. Deshalb blockiert macOS sie beim ersten Start, wenn sie über den Browser geladen wurde. So öffnest du sie trotzdem: Systemeinstellungen, Datenschutz & Sicherheit, ganz unten „Dennoch öffnen“.
+Die App ist nicht bei Apple registriert, das kostet im Jahr 99 Dollar. Deshalb meldet macOS beim ersten Start, „Pokersolver“ sei nicht geöffnet worden. Klicke auf „Fertig“, nicht auf „In den Papierkorb legen“. Öffne dann Systemeinstellungen, Datenschutz & Sicherheit und klicke ganz unten auf „Dennoch öffnen“. Danach startet die App normal.
 
-Meldet macOS stattdessen, die App sei beschädigt, lade sie mit diesen drei Zeilen im Programm Terminal:
+Ohne diesen Umweg geht es im Programm Terminal, mit diesen drei Zeilen:
 
 ```
 curl -LO https://github.com/kili07/pokersolver/releases/latest/download/Pokersolver-macOS.zip
@@ -85,7 +85,7 @@ Die App liegt danach in deinem Benutzerordner. Du kannst sie in den Ordner Progr
 ## Grenzen
 
 - Der Import ist mit echten Dateien aller genannten Räume geprüft. Manche Hände aus sehr alten PartyPoker-Dateien fehlen, weil dort ein neuer Spieler ohne Platz und Stack steht. Das Programm zeigt beim Import, wie viele Hände es überspringt.
-- Jede Version läuft vor der Veröffentlichung auf Rechnern von GitHub mit Windows, macOS (Apple-Chip und Intel) und Linux (x64 und ARM): Import, Bewertung, Solver, Speichern und Neustart. Von Hand durchgeklickt ist die Oberfläche bisher nur unter Linux, mit Chrome und Firefox.
+- Jede Version läuft vor der Veröffentlichung auf Rechnern von GitHub mit Windows, macOS (Apple-Chip und Intel) und Linux (x64 und ARM): Import, Bewertung, Solver, Speichern und Neustart. Durchgeklickt ist die Oberfläche unter Linux mit Chrome und Firefox. In Safari 27 ist automatisch geprüft, dass alle Seiten ohne Fehler laden und ins Fenster passen.
 - Nur No-Limit Hold'em. Omaha und Short Deck werden beim Import übersprungen.
 - Der genaue Solver braucht viel Arbeitsspeicher. Das Formular zeigt vorher, wie viel, und schlägt passende Größen vor.
 

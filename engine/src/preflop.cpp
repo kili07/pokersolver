@@ -49,7 +49,7 @@ std::string PfConfig::key() const {
 
 Preflop::Preflop(const PfConfig &c) : cfg(c) {
   if (cfg.n < 2 || cfg.n > PF_MAXP) throw std::runtime_error("Preflop: 2 bis 9 Spieler");
-  if (cfg.stack.size() == 1) cfg.stack.assign(cfg.n, cfg.stack[0]);
+  if (cfg.stack.size() == 1) { const float all = cfg.stack[0]; cfg.stack.assign(cfg.n, all); } // erst kopieren: assign darf nicht auf sich selbst zeigen
   if (int(cfg.stack.size()) != cfg.n) throw std::runtime_error("Preflop: Stacks fehlen");
   icm_ = !cfg.payouts.empty();
   build();

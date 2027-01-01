@@ -24,6 +24,9 @@ esac
 if [ -z "$ZIG" ]; then if command -v zig >/dev/null 2>&1; then ZIG=zig; elif python3 -c 'import ziglang' >/dev/null 2>&1; then ZIG="python3 -m ziglang"; fi; fi
 if command -v g++ >/dev/null 2>&1; then HCXX=g++; HCC=gcc; elif command -v clang++ >/dev/null 2>&1; then HCXX=clang++; HCC=clang; elif [ -n "$ZIG" ]; then HCXX="$ZIG c++"; HCC="$ZIG cc"; else echo "Es fehlt ein C++-Übersetzer (g++, clang++ oder Zig)."; exit 1; fi
 
+# g++ legt unter Windows AVX-Werte nicht ausgerichtet auf den Stapel (GCC-Fehler 54412) und stürzt dann ab: unausgerichtet laden
+AVX=""; if [ "$PROG" = Pokersolver.exe ] && echo 'int x;' > "$BAU/avx.cpp" && $HCXX -Wa,-muse-unaligned-vector-move -c "$BAU/avx.cpp" -o "$BAU/avx.tmp" 2>/dev/null; then AVX="-Wa,-muse-unaligned-vector-move"; fi
+
 # Oberfläche einpacken
 $HCXX -std=c++20 -O1 "$HIER/engine/tools/embed.cpp" -o "$BAU/embed"
 "$BAU/embed" "$HIER/web" "$SRC/assets.inc"
@@ -34,7 +37,7 @@ bau() {
   case "$2" in "$ZIG "*) V2=x86_64_v2; V3=x86_64_v3;; *) V2=x86-64-v2; V3=x86-64-v3;; esac # Zig schreibt die Namen anders
   for f in "$SRC"/*.cpp; do
     b=$(basename "$f" .cpp); o="$O/$b.o"
-    if [ "$4" = x64 ]; then fl="-march=$V2"; [ "$b" = kernels_avx2 ] && fl="-march=$V3"; else fl=""; fi
+    if [ "$4" = x64 ]; then fl="-march=$V2"; [ "$b" = kernels_avx2 ] && { fl="-march=$V3"; [ "$1" = hier ] && fl="$fl $AVX"; }; else fl=""; fi
     if [ ! -f "$o" ] || [ -n "$(find "$SRC" -newer "$o" \( -name '*.hpp' -o -name '*.inc' -o -path "$f" \) | head -1)" ]; then
       $2 -std=c++20 -O3 $fl -ffp-contract=fast $WARN -c "$f" -o "$o" & pids="$pids $!"
       [ "$(echo $pids | wc -w)" -ge "${JOBS:-4}" ] && { for p in $pids; do wait "$p"; done; pids=""; }
