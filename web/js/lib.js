@@ -4,7 +4,7 @@ import { ICONS } from './icons.js';
 function put(el, kids) {
   for (const k of kids) {
     if (k === null || k === undefined || k === false) continue;
-    if (Array.isArray(k)) put(el, k); else el.append(k instanceof Node ? k : document.createTextNode(String(k)));
+    if (Array.isArray(k)) put(el, k); else el.append(k instanceof Node ? k : document.createTextNode(String(k).replace(/(\d) (?=(?:bb|%|MB|GB)(?!\w))/g, '$1\u00a0'))); // Zahl und Einheit bleiben in einer Zeile
   }
   return el;
 }
@@ -188,7 +188,7 @@ export const wide = () => roomy.matches;
 
 // Spalte mit Tisch und Urteil: wird es eng, weicht erst der Tisch einer Zeile mit den Karten, dann rückt der Text zusammen
 export function fitStage(box) {
-  const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize), over = () => box.scrollHeight > box.clientHeight + 1, flat = () => { const t = box.querySelector('.tischplatz'); return t && t.clientHeight < 12.5 * rem(); };
+  const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize), over = () => box.scrollHeight > box.clientHeight + 1, flat = () => { const t = box.querySelector('.tischplatz'); return t && t.clientHeight < 17.5 * rem(); };
   const f = () => { box.classList.remove('ohne-tisch', 'dichter', 'dichter2'); if (!wide()) return; if (over() || flat()) box.classList.add('ohne-tisch'); for (const c of ['dichter', 'dichter2']) if (over()) box.classList.add(c); };
   new ResizeObserver(f).observe(box); return f;
 }

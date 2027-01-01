@@ -101,13 +101,13 @@ export function verdict(v, loss, big) {
 export function table({ players, board = [], pot, button: dealer, seen }) {
   const plan = dealPlan(board.length, seen);
   const n = players.length, me = Math.max(0, players.findIndex(p => p.hero)), el = h('div', { cls: 'tisch' }, h('div', { cls: 'filz', 'aria-hidden': 'true' }));
-  const at = (k, rx, ry) => { const a = Math.PI / 2 + 2 * Math.PI * k / n; return [50 + rx * Math.cos(a), 48.5 + ry * Math.sin(a)]; }, pos = (x, y) => ({ left: x + '%', top: y + '%' });
+  const at = k => { const a = Math.PI / 2 + 2 * Math.PI * k / n; return { '--x': Math.cos(a).toFixed(4), '--y': Math.sin(a).toFixed(4), '--flach': Math.abs(Math.sin(a)) < 0.3 ? Math.sign(Math.cos(a)) : 0 }; }; // Richtung vom Tisch aus, den Abstand bestimmt app.css
   players.forEach((p, i) => {
-    const k = (i - me + n) % n, [x, y] = at(k, 40.5, 38.5);
-    el.append(h('div', { cls: `sitz${p.hero ? ' ich' : ''}${p.folded ? ' raus' : ''}${p.turn ? ' dran' : ''}`, style: pos(x, y), title: `${p.pos}${p.hero ? ', das bist du' : ''}: ${p.stack <= 0.005 ? 'All-in' : bb(p.stack) + ' dahinter'}${p.bet > 0 ? `, ${bb(p.bet)} gesetzt` : ''}${p.folded ? ', raus' : ''}` },
+    const k = (i - me + n) % n;
+    el.append(h('div', { cls: `sitz${p.hero ? ' ich' : ''}${p.folded ? ' raus' : ''}${p.turn ? ' dran' : ''}`, style: at(k), title: `${p.pos}${p.hero ? ', das bist du' : ''}: ${p.stack <= 0.005 ? 'All-in' : bb(p.stack) + ' dahinter'}${p.bet > 0 ? `, ${bb(p.bet)} gesetzt` : ''}${p.folded ? ', raus' : ''}` },
       p.cards?.length ? cards(p.cards) : null, h('div', { cls: 'schild' }, h('b', p.pos), p.stack <= 0.005 ? 'All-in' : bb(p.stack)), p.note || null));
-    if (p.bet > 0) { const [bx, by] = at(k, 25.5, 21); el.append(h('div', { cls: 'einsatz' + (plan.end ? ' spaet' : ''), style: { ...pos(bx, by), '--ab': plan.end + 'ms' } }, num(p.bet, 1, 0))); }
-    if (i === dealer) { const [dx, dy] = at(k + 0.34, 30.5, 26.5); el.append(h('div', { cls: 'geber', title: 'Dealer', style: pos(dx, dy) }, 'D')); }
+    if (p.bet > 0) el.append(h('div', { cls: 'einsatz' + (k ? '' : ' mein') + (plan.end ? ' spaet' : ''), style: { ...at(k), '--ab': plan.end + 'ms' } }, num(p.bet, 1, 0)));
+    if (i === dealer) el.append(h('div', { cls: 'geber', title: 'Dealer', style: at(k + (n > 6 ? 0.5 : 0.34)) }, 'D'));
   });
   el.append(h('div', { cls: 'mitte' }, board.length ? plan.end ? dealtBoard(board, plan) : cards(board) : null, pot !== undefined ? h('span', { cls: 'pot' }, 'Pot ' + bb(pot)) : null));
   return h('div', { cls: 'tischplatz' }, el);
