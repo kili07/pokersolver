@@ -1,0 +1,14 @@
+# Entsteht beim Bauen. Die Programme zum Herunterladen liegen unter Releases
+/build/
+/dist/
+/engine/src/assets.inc
+
+# Hände und Daten vom eigenen Rechner
+*.db
+*.db-shm
+*.db-wal
+/Probehände/daten/
+
+# Nur für den eigenen Rechner
+/Probehände/Probe starten.sh
+.claude/

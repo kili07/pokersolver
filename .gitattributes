@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# Handverläufe bleiben Byte für Byte, wie der Pokerraum sie schreibt
+engine/tests/beispiele/* -text
+*.woff2 binary
+*.ico binary
+*.icns binary
+*.png binary
+*.zip binary
+engine/third_party/** linguist-vendored
